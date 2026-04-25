@@ -1,0 +1,257 @@
+/* ── WRAPPER ─────────────────────────────────────────────────────────────── */
+.inbox-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.chat-mode {
+    height: calc(100vh - 120px);
+}
+
+/* ── TOP BAR ─────────────────────────────────────────────────────────────── */
+.inbox-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e8e8e8;
+    background: #fafafa;
+    flex-shrink: 0;
+}
+
+.inbox-title {
+    flex: 1;
+    margin: 0;
+    font-size: 20px;
+    color: #222;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ib-badge {
+    background: #dc3545;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 7px;
+}
+
+.ib-back-btn {
+    padding: 7px 14px;
+    background: #6c757d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.ib-back-btn:hover { background: #5a6268; }
+
+.ib-refresh-btn {
+    padding: 7px 12px;
+    background: #e9ecef;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+.ib-refresh-btn:hover { background: #dee2e6; }
+
+.chat-header-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.chat-other-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #222;
+}
+.chat-ad-ref {
+    font-size: 12px;
+    color: #888;
+    margin-top: 1px;
+}
+
+/* ── EMPTY STATE ─────────────────────────────────────────────────────────── */
+.ib-empty {
+    text-align: center;
+    color: #888;
+    padding: 40px 20px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* ── CONVERSATION LIST ───────────────────────────────────────────────────── */
+.conv-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.conv-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.conv-item:hover  { background: #f8f9fa; }
+.conv-item.unread { background: #f0f7ff; }
+
+.conv-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #007bff;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.conv-meta { flex: 1; min-width: 0; }
+
+.conv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+}
+.conv-name {
+    font-weight: bold;
+    font-size: 15px;
+    color: #222;
+}
+.conv-time {
+    font-size: 12px;
+    color: #aaa;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+.conv-ad {
+    font-size: 12px;
+    color: #007bff;
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.conv-preview {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.conv-item.unread .conv-preview {
+    font-weight: 600;
+    color: #333;
+}
+
+.conv-unread-badge {
+    background: #007bff;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    flex-shrink: 0;
+}
+
+/* ── MESSAGES AREA ───────────────────────────────────────────────────────── */
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f5f7fb;
+}
+
+/* ── BUBBLES ─────────────────────────────────────────────────────────────── */
+.bubble {
+    max-width: 68%;
+    display: flex;
+    flex-direction: column;
+}
+.bubble.mine   { align-self: flex-end; align-items: flex-end; }
+.bubble.theirs { align-self: flex-start; align-items: flex-start; }
+
+.bubble-text {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+.bubble.mine   .bubble-text { background: #007bff; color: #fff; border-bottom-right-radius: 4px; }
+.bubble.theirs .bubble-text { background: #fff;    color: #222; border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+.bubble-time {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 3px;
+    padding: 0 4px;
+}
+
+/* ── REPLY BAR ───────────────────────────────────────────────────────────── */
+.reply-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid #e8e8e8;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.reply-input {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+    line-height: 1.4;
+    max-height: 120px;
+    overflow-y: auto;
+}
+.reply-input:focus { border-color: #007bff; }
+
+.send-btn {
+    padding: 10px 20px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.send-btn:hover    { background: #0056b3; }
+.send-btn:disabled { background: #a0c4ff; cursor: not-allowed; }
